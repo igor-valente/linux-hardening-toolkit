@@ -63,6 +63,12 @@ ufw_active()        { grep -q "Status: active" <<< "$UFW_STATUS"; }
 ufw_deny_incoming() { grep -q "deny (incoming)" <<< "$UFW_STATUS"; }
 
 
+sysctl_hardened() {
+  [[ "$(sysctl -n kernel.kptr_restrict)" == "2" ]] &&
+  [[ "$(sysctl -n net.ipv4.conf.all.accept_redirects)" == "0" ]]
+}
+
+
 echo "${BOLD}== Linux Hardening Audit: $(hostname) ==${RESET}"
 echo
 
@@ -89,6 +95,10 @@ echo
 echo "${BOLD}Fail2ban${RESET}"
 check "fail2ban service is running"             systemctl is-active fail2ban
 check "sshd jail is enabled"                    fail2ban-client status sshd
+echo
+
+echo "${BOLD}Kernel${RESET}"
+check "kernel/network hardening (sysctl) applied"  sysctl_hardened
 echo
 
 echo "${BOLD}Security score: $PASS/$TOTAL${RESET}"
