@@ -29,8 +29,8 @@ ok "Anti-lockout check passed"
 
 step_updates() {
   log "Configuring automatic security updates..."
-  apt-get update -qq
-  apt-get install -y -qq unattended-upgrades apt-listchanges
+  apt-get update -qq > /dev/null
+  apt-get install -y -qq unattended-upgrades apt-listchanges > /dev/null
 
   cat > /etc/apt/apt.conf.d/20auto-upgrades <<'EOF'
 APT::Periodic::Update-Package-Lists "1";
@@ -67,7 +67,7 @@ EOF
 
 step_firewall() {
   log "Configuring firewall (UFW)..."
-  apt-get install -y -qq ufw
+  apt-get install -y -qq ufw > /dev/null
 
   ufw default deny incoming
   ufw default allow outgoing
@@ -80,7 +80,7 @@ step_firewall() {
 
 step_fail2ban() {
   log "Configuring Fail2ban..."
-  apt-get install -y -qq fail2ban python3-systemd
+  apt-get install -y -qq fail2ban python3-systemd > /dev/null
 
   cat > /etc/fail2ban/jail.local <<'EOF'
 [DEFAULT]
